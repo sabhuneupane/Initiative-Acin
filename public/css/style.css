@@ -1,0 +1,19 @@
+:root{--navy:#173B70;--gold:#B9A66A;--maroon:#861D3C;--bg:#F5F7FA;--white:#FFFFFF;--text:#252B36;}
+body{font-family:'Segoe UI',sans-serif;color:var(--text);background:var(--white);}
+.navbar{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.navbar .nav-link,.navbar-brand{color:#173B70 !important;}
+.navbar .nav-link:hover{color:#B9A66A!important;}
+.btn-gold{background:var(--gold);color:var(--navy);font-weight:600;}
+.btn-gold:hover{background:#c4a235;color:#fff;}
+.section-title{color:var(--navy);font-weight:700;}
+.gold-accent{color:var(--gold);}
+.bg-navy{background:var(--navy);color:#fff;}
+.bg-lightgrey{background:var(--bg);}
+.card{border:none;box-shadow:0 4px 12px rgba(0,0,0,.08);}
+.card:hover{transform:translateY(-4px);transition:.3s;}
+footer{background:var(--navy);color:#fff;}
+footer a{color:#ddd;text-decoration:none;}
+footer a:hover{color:var(--gold);}
+.hero{background:linear-gradient(rgba(23,59,112,.7),rgba(23,59,112,.7)),url('/images/homepage.jpg') center/cover;min-height:520px;color:#fff;display:flex;align-items:center;}
+.stat-number{font-size:2.5rem;font-weight:700;color:var(--gold);}
+@media(max-width:768px){.hero{min-height:360px;}}
