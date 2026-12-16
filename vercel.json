@@ -1,5 +1,12 @@
 {
-  "version": 2,
-  "builds": [{"src": "index.html", "use": "@vercel/static"}],
-  "routes": [{"src": "/(.*)", "dest": "/$1"}]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "robots.txt", "use": "@vercel/static" },
+    { "src": "sitemap.xml", "use": "@vercel/static" },
+    { "src": "public/css/*", "use": "@vercel/static" },
+    { "src": "public/js/*", "use": "@vercel/static" },
+    { "src": "public/images/*", "use": "@vercel/static" }
+  ],
+  "routes": [{ "src": "/(.*)", "dest": "/$1" }]
 }

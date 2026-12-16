@@ -17,3 +17,42 @@ footer a:hover{color:var(--gold);}
 .hero{background:linear-gradient(rgba(23,59,112,.7),rgba(23,59,112,.7)),url('/images/homepage.jpg') center/cover;min-height:520px;color:#fff;display:flex;align-items:center;}
 .stat-number{font-size:2.5rem;font-weight:700;color:var(--gold);}
 @media(max-width:768px){.hero{min-height:360px;}}
+
+/* Static frontend (Vercel) additions */
+.topbar{background:#B9A66A;color:#fff;font-size:14px;}
+.topbar a{color:#fff;text-decoration:none;}
+.topbar a:hover{text-decoration:underline;}
+.navbar{min-height:90px;}
+.brand-name{color:#173B70;font-weight:600;}
+.navbar .nav-link.active{color:#B9A66A !important;font-weight:600;}
+.btn-navy{background:#173B70;color:#fff;border:1px solid #B9A66A;border-radius:8px;}
+.btn-navy:hover{background:#10294d;color:#fff;}
+.btn-outline-navy{background:#fff;color:#173B70;border:2px solid #173B70;border-radius:8px;font-weight:600;}
+.btn-outline-navy:hover{background:#173B70;color:#fff;}
+.hero-badge{border:1px solid #B9A66A;color:#173B70;background:#f5f7fa;letter-spacing:2px;}
+.hero-title{color:#173B70;font-weight:700;font-size:44px;line-height:1.1;}
+.hero-title span{color:#B9A66A;}
+.hero-lead{color:#626F7D;font-size:22px;max-width:560px;}
+.hero-img{border-radius:18px;width:100%;aspect-ratio:1.6/1;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.15);}
+.stat-big{font-size:48px;font-weight:700;color:#173B70;}
+.stat-label{color:#626F7D;text-transform:uppercase;font-size:13px;}
+.section-grey{background:#F5F7FA;}
+.section-intro{color:#626F7D;max-width:760px;margin:0 auto 40px;}
+.page-hero{background:#173B70;color:#fff;padding:3rem 0;}
+.page-hero h1{font-weight:700;}
+.page-hero p{color:#dbe4f0;max-width:760px;margin-bottom:0;}
+.info-card{border:1px solid #e5e7eb;border-radius:18px;}
+.info-card h3{color:#173B70;font-weight:700;font-size:22px;}
+.info-card p{color:#626F7D;}
+.card-icon{width:80px;height:80px;background:#F5F7FA;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.card-icon i{color:#173B70;font-size:32px;}
+.check-list{padding-left:1.2rem;color:#252B36;}
+.check-list li{margin-bottom:.4rem;}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:#173B70;color:#B9A66A;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;}
+.project-table thead th{background:#173B70;color:#fff;}
+.gallery-item{margin:0;}
+.gallery-item img{border-radius:18px;width:100%;aspect-ratio:1.6/1;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.12);}
+.gallery-logo img{object-fit:contain;background:#fff;padding:1rem;}
+.gallery-item figcaption{color:#626F7D;margin-top:.6rem;text-align:center;}
+.footer-links li{margin-bottom:.3rem;}
+@media(max-width:768px){.hero-title{font-size:34px;}.hero-lead{font-size:19px;}.stat-big{font-size:34px;}}
