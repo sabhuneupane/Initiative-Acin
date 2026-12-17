@@ -1,7 +1,8 @@
 @extends('layouts.frontend')
 @section('title','About Us - ACIN')
+@section('hero_title', 'About Us')
+@section('hero_text', 'A multi-disciplinary consulting firm established in 2012, working for social accountability and evidence-based development in Nepal.')
 @section('content')
-<section class="py-5 bg-navy"><div class="container text-white"><h1>About Us</h1></div></section>
 <section class="py-5"><div class="container">
 <h2 class="section-title">Introduction</h2>
 <p>Accountability Initiative Private Limited (ACIN) is established in 2012 as a multi-disciplinary consulting firm. Since its inception, the firm has provided consulting services in promotion of social accountability, quality research, participatory planning of local governments, organizational development especially of both governmental and non-state agencies to robust the development outcomes in the country through establishing link among citizens, development partners and ultimately with the government agencies.</p>

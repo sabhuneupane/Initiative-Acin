@@ -1,0 +1,7 @@
+.git
+node_modules
+vendor
+.env
+*.html
+vercel.json
+profile
