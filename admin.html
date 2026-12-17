@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACIN Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="public/images/logo.png">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="public/css/style.css" rel="stylesheet">
+<style>
+body{background:#f5f7fa}
+.sidebar{background:#173B70;min-height:100vh;color:#dbe4f0}
+.sidebar a{color:#dbe4f0;text-decoration:none;display:block;padding:.55rem 1rem;border-radius:8px;cursor:pointer}
+.sidebar a:hover,.sidebar a.active{background:rgba(255,255,255,.12);color:#fff}
+.sidebar h5{color:#B9A66A;padding:0 1rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card p-4 shadow-sm text-center">
+        <img src="public/images/logo.png" alt="ACIN" height="60" class="mx-auto mb-2">
+        <h1 class="section-title h3">ACIN Admin</h1>
+        <p class="text-muted" id="loginHint">Enter your admin password.</p>
+        <form id="loginForm">
+          <input type="password" id="password" class="form-control mb-3" placeholder="Admin password" required autocomplete="current-password">
+          <button class="btn btn-navy w-100" type="submit" id="loginButton">Log in</button>
+        </form>
+        <p class="text-danger mt-2 hidden" id="loginError">Wrong password. Try again.</p>
+        <p class="small text-muted mt-3 mb-0">Local admin: your changes are saved in this browser on this computer. Use Export to keep a backup file.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="container-fluid hidden">
+  <div class="row">
+    <nav class="col-md-3 col-lg-2 sidebar py-4">
+      <div class="px-3 mb-3"><img src="public/images/logo.png" alt="ACIN" height="44" class="bg-white rounded p-1"> <strong class="text-white">ACIN Admin</strong></div>
+      <h5 class="mt-4">Content</h5>
+      <div id="menu"></div>
+      <h5 class="mt-4">Data</h5>
+      <a id="exportBtn">Export backup (JSON)</a>
+      <a id="importBtn">Import backup</a>
+      <input type="file" id="importFile" accept="application/json" class="hidden">
+      <a id="resetBtn">Reset to original content</a>
+      <h5 class="mt-4">Site</h5>
+      <a href="index.html" target="_blank" rel="noopener">View website</a>
+      <div class="px-3 mt-3"><button class="btn btn-outline-light btn-sm w-100" id="logoutBtn">Log out</button></div>
+    </nav>
+    <main class="col-md-9 col-lg-10 py-4 px-4">
+      <div id="notice" class="alert alert-success hidden"></div>
+      <div id="content"></div>
+    </main>
+  </div>
+</div>
+
+<script>
+const SEED = {"services": [{"id": 1, "title": "Research and Studies", "subtitle": "", "description": "Evidence-based research and analytical studies for informed decision-making.", "status": "Published"}, {"id": 2, "title": "Monitoring & Evaluation", "subtitle": "", "description": "Comprehensive M&E systems for project effectiveness and accountability.", "status": "Published"}, {"id": 3, "title": "Development Planning", "subtitle": "", "description": "Strategic planning and development frameworks for sustainable growth.", "status": "Published"}, {"id": 4, "title": "Project Development", "subtitle": "", "description": "End-to-end project design, implementation and management support.", "status": "Published"}, {"id": 5, "title": "Training & Capacity Building", "subtitle": "", "description": "Capacity development and institutional strengthening.", "status": "Published"}, {"id": 6, "title": "Data Management & Analysis", "subtitle": "", "description": "Data systems, analysis and evidence-based insights.", "status": "Published"}, {"id": 7, "title": "Governance & Accountability", "subtitle": "", "description": "Governance systems and accountability frameworks.", "status": "Published"}, {"id": 8, "title": "Technical Consultancy", "subtitle": "", "description": "Specialized technical advisory for complex development challenges.", "status": "Published"}, {"id": 9, "title": "Revenue Improvement Action Plan", "subtitle": "", "description": "Orientation on local-level taxation and revenue resources, revenue potential studies, field surveys of major revenue sources, and preparation of Revenue Improvement Action Plans for municipalities.", "status": "Published"}, {"id": 10, "title": "Periodic Plan Preparation", "subtitle": "", "description": "Plan formulation with sectoral committees, technical support to committees, workshops with political parties, municipal executives, officials and line agencies, and long-term vision, five-year strategies, goals, programmes and budgeting.", "status": "Published"}, {"id": 11, "title": "Gender Equality and Social Inclusion (GESI) Audit", "subtitle": "", "description": "Document review and analysis of gender and inclusion, assessment of gender representation in the municipality, consultation with municipal authorities, and findings sharing with recommendations.", "status": "Published"}, {"id": 12, "title": "Capacity Development Plan", "subtitle": "", "description": "Document review, checklists and interviews, assessment of institutional capacities, and preparation and sharing of capacity development plans.", "status": "Published"}, {"id": 13, "title": "Profile Preparation", "subtitle": "", "description": "Survey design and enumerator training, data collection, tabulation and chart preparation, and municipal and institutional profile preparation and updating.", "status": "Published"}, {"id": 14, "title": "Public Hearing", "subtitle": "", "description": "Document review and issue identification, consultation with line agencies and authorities, exit polls and citizen report cards, public hearing facilitation and reporting.", "status": "Published"}, {"id": 15, "title": "Social Audit", "subtitle": "", "description": "Design of modules and checklists, review of progress reports, baseline analysis, interviews and focus group discussions, recommendations and mass-meeting sharing.", "status": "Published"}, {"id": 16, "title": "Revenue Potential Study", "subtitle": "", "description": "Orientation on decentralization and revenue sources, field surveys of major revenue sources, and findings sharing with local governments.", "status": "Published"}], "sectors": [{"id": 1, "title": "Social Accountability", "subtitle": "", "description": "Social audit, public hearing, community score cards, citizen report cards and public audit.", "status": "Published"}, {"id": 2, "title": "Participatory Planning", "subtitle": "", "description": "Periodic planning, strategic planning and master planning with local governments and communities.", "status": "Published"}, {"id": 3, "title": "Research & Assessment", "subtitle": "", "description": "Baseline and feasibility studies, impact assessment, perception studies and social research.", "status": "Published"}, {"id": 4, "title": "Capacity Development", "subtitle": "", "description": "Training, orientation and mentoring, organizational development planning and profile preparation.", "status": "Published"}, {"id": 5, "title": "Governance & Public Administration", "subtitle": "", "description": "Governance systems, organization and management surveys, and policy and guideline preparation.", "status": "Published"}, {"id": 6, "title": "Local Revenue & Finance", "subtitle": "", "description": "Revenue improvement action plans, revenue potential studies and financial management support.", "status": "Published"}, {"id": 7, "title": "Environment", "subtitle": "", "description": "Initial Environmental Examination (IEE), Environmental Impact Assessment (EIA) and natural resource mapping.", "status": "Published"}, {"id": 8, "title": "Data, Monitoring & Evaluation", "subtitle": "", "description": "Data management and analysis, monitoring systems, project evaluation and plan review.", "status": "Published"}, {"id": 9, "title": "Gender & Social Inclusion", "subtitle": "", "description": "Gender audit, GESI audit, DAG and poverty mapping, and inclusion analysis.", "status": "Published"}], "projects": [{"id": 1, "title": "Periodic Plan", "subtitle": "2014\u20132024", "description": "Municipalities including Shivaraj, Malika, Icchyakamana, Parwanipur, Palungtar, Manahari, Birgunj Metropolitan City, Nijgadh and Nagarjun", "status": "Completed"}, {"id": 2, "title": "Organization and Management Survey", "subtitle": "2023\u20132024", "description": "Bhanu, Devchuli, Tarakeshwor and Ratnanagar Municipalities", "status": "Completed"}, {"id": 3, "title": "Capacity Development Plan Preparation", "subtitle": "2015\u20132024", "description": "Municipalities including Byas, Bharatpur and Birgunj Metropolitan Cities, Baglung, Ratnanagar, Kawasoti and Pokhara Metropolitan City", "status": "Completed"}, {"id": 4, "title": "Public Hearing", "subtitle": "2015\u20132024", "description": "Lalitpur, Birgunj, Byas and Bharatpur Metropolitan Cities", "status": "Completed"}, {"id": 5, "title": "Revenue Improvement Action Plan", "subtitle": "2015\u20132023", "description": "Municipalities across Nepal, including Bharatpur and Hetauda Sub-Metropolitan Cities, Gaidakot, Thaha, Hariwon, Birgunj, Parsagadhi, Lalbandi, Tokha, Godawari, Chandrapur, Paterwa Sughauli, Bishrampur, Jeetpur Simara and Kawasoti", "status": "Completed"}, {"id": 6, "title": "Gender Equality and Social Inclusion (GESI) Audit", "subtitle": "2013\u20132024", "description": "Municipalities including Khairahani, Myagde, Madhyabindu, Lalitpur Metropolitan City, Byas, Shivaraj, Budhanilkantha and Bharatpur Metropolitan City", "status": "Completed"}, {"id": 7, "title": "Profile Preparation", "subtitle": "2014\u20132016", "description": "Parwanipur, Byas and Birgunj Metropolitan City", "status": "Completed"}, {"id": 8, "title": "Social Audits", "subtitle": "2012\u20132016", "description": "Municipalities including Nepalganj, Byas, Kamalaimai, Ratnanagar, Rajbiraj, Bharatpur Metropolitan City, Gadimai, Bandipur and Gaur", "status": "Completed"}, {"id": 9, "title": "Local Economic Development Plan", "subtitle": "2022\u20132023", "description": "Ministry of Federal Affairs & General Administration; Aanbukhaireni Rural Municipality", "status": "Completed"}, {"id": 10, "title": "Scrap Yard Revenue Projection", "subtitle": "2020\u20132023", "description": "Kathmandu and Lalitpur Metropolitan Cities", "status": "Completed"}, {"id": 11, "title": "District Profile Preparation", "subtitle": "2013\u20132015", "description": "District Development Committees of Bara, Bardiya, Rolpa and Chitwan", "status": "Completed"}, {"id": 12, "title": "Revenue Potential Study", "subtitle": "2013\u20132015", "description": "District Development Committees and municipalities including Parsa, Humla, Kailali, Nepalgunj, Ramgram, Birgunj and Guleria", "status": "Completed"}, {"id": 13, "title": "Initial Environmental Examination (IEE)", "subtitle": "2014", "description": "Slaughterhouse building, Kalaiya Municipality; Babai, Mankhola and Duduwa rivers, Bardiya", "status": "Completed"}, {"id": 14, "title": "Minimum Conditions and Performance Measures Analysis", "subtitle": "2016", "description": "LGCDP / Ministry of Federal Affairs and Local Development", "status": "Completed"}, {"id": 15, "title": "Tracer Study and Labour Market Survey", "subtitle": "2013\u20132015", "description": "Council for Technical Education and Vocational Training (CTEVT)", "status": "Completed"}, {"id": 16, "title": "Tourism Plan of Pokhara", "subtitle": "2015", "description": "Pokhara Sub-Metropolitan City", "status": "Completed"}], "clients": [{"id": 1, "title": "Metropolitan & Sub-Metropolitan Cities", "subtitle": "", "description": "Kathmandu, Lalitpur, Bharatpur, Birgunj and Pokhara Metropolitan Cities, and Hetauda Sub-Metropolitan City.", "status": "Published"}, {"id": 2, "title": "Municipalities & Rural Municipalities", "subtitle": "", "description": "Municipalities and rural municipalities across Nepal.", "status": "Published"}, {"id": 3, "title": "Government Agencies", "subtitle": "", "description": "Ministry of Federal Affairs & General Administration, provincial agencies, CTEVT and District Development Committees.", "status": "Published"}, {"id": 4, "title": "Development Partners & Civil Society", "subtitle": "", "description": "Development partners, NGOs, private sector and community organizations.", "status": "Published"}], "team": [{"id": 1, "title": "Dr. Shesh Raman Neupane", "subtitle": "", "description": "PhD in Sociology, with 20+ years of expertise in good governance, local-level planning, social accountability, GESI audit, local development, organizational development and social research.", "status": "Published"}, {"id": 2, "title": "Dr. Mana Hari Dhakal", "subtitle": "", "description": "PhD in Sociology, with 20+ years of expertise in social research, grant making, socio-cultural analysis, DAG mapping and gender analysis.", "status": "Published"}, {"id": 3, "title": "Ms. Chandra Neupane", "subtitle": "", "description": "MA in Nepali and Rural Development, with 15 years of experience in community development, trainings, communication, and health and nutrition.", "status": "Published"}, {"id": 4, "title": "Mr. Maniram Singh Mahat", "subtitle": "", "description": "25 years in urban development, with strong knowledge of city planning, public administration, municipal governance, coordination and research.", "status": "Published"}, {"id": 5, "title": "Mr. Krishna Prasad Bhandari", "subtitle": "", "description": "Master in Finance, with 30 years of experience in finance management, community mobilization, evaluation and monitoring.", "status": "Published"}, {"id": 6, "title": "Mr. Surendra Wagle", "subtitle": "", "description": "MA in Anthropology, with 20+ years of experience in nature conservation, local-level planning, digital profiling, supervision, environment, social accountability and impact studies.", "status": "Published"}, {"id": 7, "title": "Mr. Pravakar Pandit", "subtitle": "", "description": "MBA and MA in Sociology, with 15 years of experience in accountability, road and infrastructure, community development, third-party monitoring and statistical analysis.", "status": "Published"}, {"id": 8, "title": "Ms. Seema Rajouria", "subtitle": "", "description": "Expertise in communication and conflict management, with 15 years of experience in the field.", "status": "Published"}, {"id": 9, "title": "Mr. Mahesh Ghimire", "subtitle": "", "description": "MPhil in Administration Management, with 15 years of experience in feasibility studies, research, management, assessment and revenue studies.", "status": "Published"}, {"id": 10, "title": "Ms. Sawar Basnet Thapa", "subtitle": "", "description": "LLM, local governance expert with 12+ years of insights and advocacy experience at national and local level.", "status": "Published"}, {"id": 11, "title": "Mrs. Krishna Maya Rijal", "subtitle": "", "description": "MA in Sociology, specializing in sociology and gender studies, with 15+ years of experience in monitoring and evaluation of social accountability tools, project management and capacity development for local government officials.", "status": "Published"}, {"id": 12, "title": "Mr. Pramod Bhattarai", "subtitle": "", "description": "PhD candidate in Political Sociology, with 10+ years of expertise in local government and planning, social research and analysis, reporting, design, human trafficking and corruption.", "status": "Published"}, {"id": 13, "title": "Mr. Umesh Adhikari", "subtitle": "", "description": "MA in Sociology, with expertise in project management, peace reconciliation and reconstruction, and 10+ years of experience.", "status": "Published"}, {"id": 14, "title": "Mrs. Sangita Pokharel Bastakoti", "subtitle": "", "description": "MA in Sociology and Anthropology, with 12+ years of experience in partnership management, programme planning, management, monitoring and evaluation, and sustainability.", "status": "Published"}, {"id": 15, "title": "Mr. Chay Garde", "subtitle": "", "description": "Qualified urban planner with an MA in Environment (Sustainable Cities and Regions), and 10+ years of international experience in local government, project management, research and development, urban design, DRR and GIS.", "status": "Published"}, {"id": 16, "title": "Ms. Sabhyata Neupane", "subtitle": "", "description": "ACCA finalist and MBA student, with about 5 years of experience in the financial and audit sector. She oversees general functions of the company related to contract agreements, human resources, finance and accounts.", "status": "Published"}], "publications": [{"id": 1, "title": "Periodic & Strategic Plans", "subtitle": "", "description": "Municipal periodic plans with long-term vision, five-year strategies, programmes and budgeting.", "status": "Published"}, {"id": 2, "title": "Revenue Improvement Action Plans", "subtitle": "", "description": "Revenue potential studies and action plans to strengthen local government revenue.", "status": "Published"}, {"id": 3, "title": "GESI Audit Reports", "subtitle": "", "description": "Gender equality and social inclusion audit findings and recommendations for municipalities.", "status": "Published"}, {"id": 4, "title": "Social Audit & Public Hearing Reports", "subtitle": "", "description": "Findings, citizen feedback and recommendations from social audits and public hearings.", "status": "Published"}, {"id": 5, "title": "Municipal & District Profiles", "subtitle": "", "description": "Resource, district and municipal profiles prepared from field data collection and analysis.", "status": "Published"}, {"id": 6, "title": "Capacity Development Plans", "subtitle": "", "description": "Institutional capacity assessments and capacity development plans for local governments.", "status": "Published"}, {"id": 7, "title": "Environmental Studies", "subtitle": "", "description": "Initial Environmental Examination (IEE) and environmental assessment reports.", "status": "Published"}, {"id": 8, "title": "Research & Survey Reports", "subtitle": "", "description": "Baseline, tracer, labour market and perception studies, and policy and guideline documents.", "status": "Published"}], "news": [], "events": [], "gallery": [{"id": 1, "title": "ACIN consultancy work in Nepal", "subtitle": "", "description": "images/homepage.jpg", "status": "Published"}, {"id": 2, "title": "Accountability Initiative Pvt. Ltd.", "subtitle": "", "description": "images/logo.png", "status": "Published"}], "inquiries": []};
+const SECTIONS = {
+  dashboard: 'Dashboard', services: 'Services', sectors: 'Expertise / Sectors',
+  projects: 'Projects', clients: 'Clients', team: 'Team Members',
+  publications: 'Publications', news: 'News', events: 'Events',
+  gallery: 'Gallery Images', inquiries: 'Contact Inquiries'
+};
+const DATA_KEY = 'acin-admin-data-v1';
+const PASS_KEY = 'acin-admin-password-hash';
+let data = load();
+let current = 'dashboard';
+let editingId = null;
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DATA_KEY));
+    if (saved && typeof saved === 'object') return saved;
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(SEED));
+}
+function save(msg) {
+  localStorage.setItem(DATA_KEY, JSON.stringify(data));
+  if (msg) notice(msg);
+}
+function notice(msg) {
+  const n = document.getElementById('notice');
+  n.textContent = msg; n.classList.remove('hidden');
+  setTimeout(() => n.classList.add('hidden'), 3000);
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+async function hash(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---- login ----
+const storedHash = localStorage.getItem(PASS_KEY);
+if (!storedHash) {
+  document.getElementById('loginHint').textContent = 'First time here: create your admin password.';
+  document.getElementById('loginButton').textContent = 'Create password and log in';
+}
+if (sessionStorage.getItem('acin-admin-logged-in') === '1') showApp();
+
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = document.getElementById('password').value;
+  const h = await hash(pw);
+  if (!localStorage.getItem(PASS_KEY)) {
+    localStorage.setItem(PASS_KEY, h);
+  } else if (localStorage.getItem(PASS_KEY) !== h) {
+    document.getElementById('loginError').classList.remove('hidden');
+    return;
+  }
+  sessionStorage.setItem('acin-admin-logged-in', '1');
+  showApp();
+});
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  sessionStorage.removeItem('acin-admin-logged-in');
+  location.reload();
+});
+
+function showApp() {
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  renderMenu(); render();
+}
+function renderMenu() {
+  document.getElementById('menu').innerHTML = Object.entries(SECTIONS)
+    .map(([key, label]) => `<a data-section="${key}" class="${key === current ? 'active' : ''}">${label}</a>`).join('');
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
+    current = a.dataset.section; editingId = null; renderMenu(); render();
+  }));
+}
+
+function render() {
+  const el = document.getElementById('content');
+  if (current === 'dashboard') {
+    const cards = Object.entries(SECTIONS).filter(([k]) => k !== 'dashboard')
+      .map(([k, label]) => `<div class="col-md-4 col-lg-3"><div class="card p-3 h-100"><h6>${label}</h6><div class="stat-big">${(data[k] || []).length}</div></div></div>`).join('');
+    el.innerHTML = `<h1 class="section-title">Admin Dashboard</h1>
+      <p class="text-muted">Manage the ACIN website content. Changes are saved in this browser — export a backup regularly.</p>
+      <div class="row g-3 mt-2">${cards}</div>`;
+    return;
+  }
+  const items = data[current] || [];
+  const rows = items.map(item => `<tr>
+      <td><strong>${esc(item.title)}</strong>${item.subtitle ? `<br><span class="text-muted">${esc(item.subtitle)}</span>` : ''}</td>
+      <td><span class="badge bg-secondary">${esc(item.status || 'Published')}</span></td>
+      <td class="text-end">
+        <button class="btn btn-sm btn-outline-navy" onclick="editItem(${item.id})">Edit</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="deleteItem(${item.id})">Delete</button>
+      </td></tr>`).join('');
+  const editing = editingId ? items.find(i => i.id === editingId) : null;
+  el.innerHTML = `
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <h1 class="section-title mb-0">${SECTIONS[current]}</h1>
+      <button class="btn btn-navy" onclick="editItem(0)">+ Add new</button>
+    </div>
+    <div id="formArea"></div>
+    ${items.length ? `<div class="table-responsive mt-3"><table class="table table-striped align-middle">
+      <thead><tr><th>Title</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`
+      : '<p class="text-muted mt-4">No entries yet. Click “Add new” to create one.</p>'}`;
+  if (editingId !== null) renderForm(editing || {title:'', subtitle:'', description:'', status:'Published'});
+}
+
+function renderForm(item) {
+  document.getElementById('formArea').innerHTML = `
+    <form class="card p-4 mt-3" id="itemForm">
+      <h2 class="h5 section-title">${editingId ? 'Edit' : 'Add'} — ${SECTIONS[current]}</h2>
+      <div class="mb-3"><label class="form-label">Title / Name *</label>
+        <input class="form-control" name="title" value="${esc(item.title)}" required></div>
+      <div class="mb-3"><label class="form-label">Subtitle / Year / Position</label>
+        <input class="form-control" name="subtitle" value="${esc(item.subtitle)}"></div>
+      <div class="mb-3"><label class="form-label">Description</label>
+        <textarea class="form-control" name="description" rows="4">${esc(item.description)}</textarea></div>
+      <div class="mb-3"><label class="form-label">Status</label>
+        <select class="form-select" name="status">
+          ${['Published','Draft','Ongoing','Completed','New','Read','Replied','Closed']
+            .map(s => `<option ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select></div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-navy" type="submit">${editingId ? 'Save changes' : 'Create'}</button>
+        <button class="btn btn-outline-secondary" type="button" onclick="cancelEdit()">Cancel</button>
+      </div>
+    </form>`;
+  document.getElementById('itemForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const values = {title: fd.get('title'), subtitle: fd.get('subtitle'),
+                    description: fd.get('description'), status: fd.get('status')};
+    if (editingId) {
+      Object.assign(data[current].find(i => i.id === editingId), values);
+      save('Entry updated and saved in this browser.');
+    } else {
+      const id = Math.max(0, ...data[current].map(i => i.id)) + 1;
+      data[current].push({id, ...values});
+      save('Entry created and saved in this browser.');
+    }
+    editingId = null; render();
+  });
+  document.getElementById('formArea').scrollIntoView({behavior: 'smooth'});
+}
+function editItem(id) { editingId = id; render(); }
+function cancelEdit() { editingId = null; render(); }
+function deleteItem(id) {
+  if (!confirm('Delete this entry?')) return;
+  data[current] = data[current].filter(i => i.id !== id);
+  editingId = null; save('Entry deleted.'); render();
+}
+
+// ---- export / import / reset ----
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'acin-admin-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById('importBtn').addEventListener('click', () =>
+  document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  file.text().then(text => {
+    try {
+      const parsed = JSON.parse(text);
+      if (!parsed || typeof parsed !== 'object') throw new Error('bad file');
+      data = parsed; save('Backup imported.'); render();
+    } catch (err) { alert('That file is not a valid ACIN admin backup.'); }
+  });
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('Reset all content to the original website content? Your local changes will be lost.')) return;
+  data = JSON.parse(JSON.stringify(SEED));
+  editingId = null; save('Content reset to original.'); render();
+});
+</script>
+</body>
+</html>
